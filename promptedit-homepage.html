@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="PromptEdit is the AI marketplace for creators: 40+ AI models, 100,000+ editing templates, one credit balance, no monthly fee on pay as you go. Pay only for what you use." />
+    <link rel="icon" href="data:," />
+    <title>PromptEdit — The AI Marketplace for Creators</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f6f3;
+        --bg-raise: #ffffff;
+        --bg-sink: #ececea;
+        --ink: #131311;
+        --ink-2: #45453f;
+        --ink-3: #6b6b62;
+        --line: #deddd4;
+        --accent: #e83a12;
+        --accent-text: #b92c0d;
+        --accent-ink: #ffffff;
+        --accent-soft: #fdeae5;
+        --chip: #efefea;
+        --shadow: 0 18px 44px -18px rgba(19, 19, 17, 0.28);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0d0c;
+          --bg-raise: #171716;
+          --bg-sink: #101010;
+          --ink: #f4f3ee;
+          --ink-2: #c6c5bb;
+          --ink-3: #a8a79d;
+          --line: #2e2e2a;
+          --accent: #ff4d24;
+          --accent-text: #ff7a5c;
+          --accent-soft: #33150d;
+          --chip: #22221f;
+          --shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.7);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, sans-serif;
+        font-size: 16.5px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: inherit; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+      h1, h2, h3 { font-family: "Archivo", sans-serif; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+      p { margin: 0; }
+
+      /* ---------- Nav ---------- */
+      header.nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in { display: flex; align-items: center; gap: 28px; height: 66px; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
+      .brand .mark {
+        width: 32px; height: 32px; border-radius: 9px; background: var(--accent);
+        display: grid; place-items: center; flex: none;
+      }
+      .brand .mark svg { display: block; }
+      .brand em { font-style: normal; color: var(--accent-text); }
+      nav.links { display: flex; gap: 4px; margin-left: 8px; }
+      nav.links a {
+        text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink-2);
+        padding: 9px 13px; border-radius: 9px;
+      }
+      nav.links a:hover { color: var(--ink); background: var(--chip); }
+      .nav-cta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-family: "Manrope", sans-serif; font-weight: 800; font-size: 15.5px;
+        padding: 11px 22px; border-radius: 999px; border: 1.5px solid transparent;
+        text-decoration: none; cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+        min-height: 44px; text-align: center;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-accent { background: var(--accent); color: var(--accent-ink); }
+      .btn-accent:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--ink-3); }
+      .btn-small { padding: 8px 18px; min-height: 40px; font-size: 14.5px; }
+      .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; place-items: center; }
+      .menu-btn svg { stroke: var(--ink); }
+      .mobile-menu { display: none; border-top: 1px solid var(--line); padding: 10px 22px 18px; }
+      .mobile-menu.open { display: block; }
+      .mobile-menu a { display: block; padding: 12px 6px; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line); }
+      .mobile-menu a:last-of-type { border-bottom: none; }
+      .mobile-menu .btn { width: 100%; margin-top: 12px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 68px 0 30px; overflow: hidden; }
+      .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 52px; align-items: center; }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "Manrope", sans-serif; font-size: 12.5px; font-weight: 800;
+        letter-spacing: .04em; text-transform: uppercase;
+        background: var(--accent-soft); color: var(--accent-text);
+        padding: 7px 13px; border-radius: 999px; margin-bottom: 22px;
+      }
+      .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+      .hero h1 { font-size: clamp(42px, 5.6vw, 68px); font-weight: 900; }
+      .hero h1 .hl { color: var(--accent-text); }
+      .hero .lede { font-size: 19.5px; color: var(--ink-2); margin-top: 20px; max-width: 34rem; font-weight: 500; }
+      .hero-ctas { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+      .hero-ctas .btn { padding: 14px 28px; font-size: 16.5px; }
+      .hero-outcome { margin-top: 14px; font-size: 15px; color: var(--ink-2); font-weight: 700; }
+      .trust-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .trust-chip {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--bg-raise); border: 1px solid var(--line); border-radius: 999px;
+        padding: 7px 14px; font-size: 14px; font-weight: 700; color: var(--ink-2);
+      }
+      .trust-chip svg { stroke: var(--accent-text); flex: none; }
+      .how-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-weight: 800; font-size: 15px; color: var(--accent-text); text-decoration: none; }
+      .how-link:hover { text-decoration: underline; }
+      .hero-stats { display: flex; gap: 0; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px; max-width: 560px; }
+      .hstat { flex: 1; }
+      .hstat + .hstat { border-left: 1px solid var(--line); padding-left: 22px; }
+      .hstat b { font-family: "Archivo", sans-serif; font-size: 30px; font-weight: 800; display: block; line-height: 1; }
+      .hstat span { font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+
+      /* Shelf mock */
+      .shelf {
+        background: var(--bg-raise); border: 1px solid var(--line); border-radius: 22px;
+        box-shadow: var(--shadow); padding: 20px; position: relative;
+      }
+      .shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
+      .shelf-head .title { font-family: "Manrope", sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+      .balance { display: flex; align-items: center; gap: 8px; background: var(--chip); color: var(--ink); font-weight: 800; font-size: 13.5px; padding: 6px 12px; border-radius: 999px; }
+      .balance svg { color: var(--accent-text); }
+      .shelf-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+      .shelf-item {
+        display: flex; align-items: center; gap: 11px; text-align: left; width: 100%; min-width: 0;
+        background: var(--bg-sink); border: 1.5px solid transparent; border-radius: 14px;
+        padding: 12px 13px; cursor: pointer; font-family: inherit; color: var(--ink);
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .shelf-item:hover { border-color: var(--ink-3); }
+      .shelf-item.picked { border-color: var(--accent); background: var(--accent-soft); }
+      .shelf-item .tile {
+        width: 40px; height: 40px; border-radius: 10px; flex: none; display: grid; place-items: center;
+        background: var(--ink); color: var(--bg);
+      }
+      .shelf-item .tile svg { display: block; }
+      .shelf-item .nm { font-weight: 800; font-size: 15px; line-height: 1.2; display: block; }
+      .shelf-item .ct { font-size: 12.5px; color: var(--ink-3); font-weight: 700; display: block; }
+      .shelf-item .pick-state { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--ink-3); flex: none; white-space: nowrap; }
+      .shelf-item.picked .pick-state { color: var(--accent-text); }
+      .gen-preview { margin-top: 14px; background: var(--bg-sink); border-radius: 12px; padding: 12px 14px; }
+      .gen-preview .gp-label { font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); display: flex; justify-content: space-between; gap: 8px; }
+      .gen-preview .gp-label b { color: var(--ink-2); text-transform: none; letter-spacing: 0; }
+      .tl-track { display: flex; gap: 4px; margin-top: 9px; }
+      .tl-clip { height: 22px; border-radius: 5px; background: var(--ink-3); opacity: .55; }
+      .tl-clip.hot { background: var(--accent); opacity: 1; }
+      .tl-clip.mid { background: var(--ink-2); opacity: .75; }
+      .tl-audio { display: flex; align-items: flex-end; gap: 2px; height: 16px; margin-top: 7px; }
+      .tl-audio i { flex: 1; background: var(--ink-3); border-radius: 1px; display: block; }
+      .shelf-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+      .shelf-foot .cart { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+      .shelf-foot .cart b { color: var(--ink); }
+      .shelf-hint { font-size: 13.5px; color: var(--ink-2); margin-top: 12px; text-align: center; font-weight: 600; }
+
+      /* Marquee */
+      .marquee-band { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 58px; padding: 16px 0; overflow: hidden; }
+      .marquee { display: flex; gap: 0; width: max-content; animation: scrollx 48s linear infinite; }
+      .marquee-band:hover .marquee, .marquee-band:focus-within .marquee { animation-play-state: paused; }
+      .marquee span {
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 19px; color: var(--ink-3);
+        padding: 0 26px; white-space: nowrap; display: flex; align-items: center; gap: 52px;
+      }
+      .marquee span::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+      @keyframes scrollx { to { transform: translateX(-50%); } }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 72px 0 8px; }
+      .kicker { font-family: "Manrope", sans-serif; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 14px; }
+      .sec-head h2, .tpl-band h2, .final h2 { font-size: clamp(30px, 3.8vw, 40px); font-weight: 800; }
+      .sec-head h2 { max-width: 24ch; }
+      .sec-head p { color: var(--ink-2); font-size: 18px; margin-top: 14px; max-width: 56ch; font-weight: 500; }
+
+      /* How it works */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+      .step { background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; }
+      .step .num { font-family: "Archivo", sans-serif; font-size: 14px; font-weight: 800; color: var(--accent-text); background: var(--accent-soft); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 18px; }
+      .step h3 { font-size: 21px; font-weight: 800; margin-bottom: 9px; }
+      .step p { color: var(--ink-2); font-size: 15.5px; font-weight: 500; }
+
+      /* Categories */
+      .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+      .cat { background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; flex-direction: column; scroll-margin-top: 84px; }
+      .cat .icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; background: var(--accent-soft); }
+      .cat .icon svg { stroke: var(--accent-text); stroke-width: 1.8; }
+      .cat h3 { font-size: 24px; font-weight: 800; }
+      .cat > p { color: var(--ink-2); margin-top: 9px; font-size: 16px; font-weight: 500; }
+      .preview { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-sink); padding: 12px; }
+      .preview .pv-label { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+      .pv-thumb { margin-top: 8px; height: 54px; border-radius: 8px; background: linear-gradient(120deg, var(--ink) 0%, var(--ink-2) 55%, var(--accent) 130%); position: relative; overflow: hidden; }
+      .pv-thumb::after { content: "THUMBNAIL TEXT"; position: absolute; left: 10px; bottom: 8px; font-family: "Archivo", sans-serif; font-weight: 900; font-size: 15px; color: #fff; letter-spacing: .01em; }
+      .pv-clips { display: flex; gap: 4px; margin-top: 8px; }
+      .pv-clips i { display: block; height: 26px; border-radius: 5px; background: var(--ink-3); opacity: .55; }
+      .pv-clips i.hot { background: var(--accent); opacity: 1; }
+      .pv-clips i.mid { background: var(--ink-2); opacity: .8; }
+      .pv-wave { display: flex; align-items: center; gap: 2px; height: 40px; margin-top: 8px; }
+      .pv-wave i { flex: 1; background: var(--ink-2); border-radius: 1px; display: block; }
+      .pv-wave i.hot { background: var(--accent); }
+      .pv-swatches { display: flex; gap: 6px; margin-top: 8px; }
+      .pv-swatches i { flex: 1; height: 30px; border-radius: 6px; display: block; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+      .chip { background: var(--chip); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+      .cat .models { margin-top: auto; padding-top: 20px; font-size: 14px; color: var(--ink-3); font-weight: 600; }
+      .cat .models b { color: var(--ink); font-weight: 800; }
+
+      /* Model shelf filter */
+      .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 34px; }
+      .filter-btn {
+        font-family: "Manrope", sans-serif; font-weight: 800; font-size: 14.5px;
+        background: var(--bg-raise); color: var(--ink-2); border: 1.5px solid var(--line);
+        border-radius: 999px; padding: 9px 19px; cursor: pointer; min-height: 42px;
+      }
+      .filter-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+      .filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .models-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+      .model-card { background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .model-card.hide { display: none; }
+      .model-top { display: flex; align-items: center; gap: 13px; }
+      .model-top .tile { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--bg); flex: none; }
+      .model-top .tile.accent { background: var(--accent); color: #fff; }
+      .model-top .tile svg { display: block; }
+      .model-top h3 { font-size: 19px; font-weight: 800; }
+      .model-top .tag { font-family: "Manrope", sans-serif; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+      .model-card p { color: var(--ink-2); font-size: 15.5px; margin-top: 13px; font-weight: 500; }
+      .model-card .use { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--ink-3); }
+      .model-card .use b { color: var(--ink); }
+      .shelf-more { margin-top: 20px; text-align: center; color: var(--ink-2); font-weight: 700; font-size: 15px; }
+      .shelf-more b { color: var(--accent-text); }
+
+      /* Templates */
+      .tpl-band { background: var(--ink); color: var(--bg); border-radius: 26px; padding: 48px; margin-top: 44px; }
+      .tpl-band h2 { max-width: 22ch; }
+      .tpl-band h2 .hl { color: var(--accent); }
+      .tpl-band .sub { color: color-mix(in srgb, var(--bg) 78%, transparent); font-size: 17.5px; margin-top: 14px; max-width: 58ch; font-weight: 500; }
+      .tpl-band .kicker { color: var(--accent); }
+      .tpl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+      .tpl { border: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); border-radius: 14px; padding: 20px; }
+      .tpl h3 { font-size: 17px; font-weight: 800; margin-top: 12px; }
+      .tpl p { font-size: 14px; color: color-mix(in srgb, var(--bg) 74%, transparent); margin-top: 6px; font-weight: 500; }
+      .tpl .tc { font-family: "Manrope", sans-serif; font-size: 11.5px; color: var(--accent); font-weight: 800; letter-spacing: .05em; }
+      .tpl-preview { border-radius: 8px; overflow: hidden; }
+      .tp-swatches { display: flex; height: 34px; }
+      .tp-swatches i { flex: 1; display: block; }
+      .tp-wave { display: flex; align-items: center; gap: 2px; height: 34px; background: color-mix(in srgb, var(--bg) 8%, transparent); padding: 0 8px; border-radius: 8px; }
+      .tp-wave i { flex: 1; background: color-mix(in srgb, var(--bg) 65%, transparent); border-radius: 1px; display: block; }
+      .tp-type { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 26px; line-height: 1; background: color-mix(in srgb, var(--bg) 8%, transparent); border-radius: 8px; padding: 6px 10px; }
+      .tp-type small { font-size: 12px; font-weight: 700; color: var(--accent); }
+      .tp-motion { height: 34px; border-radius: 8px; background: linear-gradient(100deg, color-mix(in srgb, var(--bg) 22%, transparent), var(--accent) 60%, color-mix(in srgb, var(--bg) 45%, transparent)); }
+      .tpl-foot { display: flex; gap: 12px; align-items: center; margin-top: 30px; flex-wrap: wrap; }
+      .tpl-foot .note { font-size: 14px; color: color-mix(in srgb, var(--bg) 72%, transparent); font-weight: 600; }
+      .btn-on-dark { background: var(--accent); color: #fff; }
+      .btn-outline-dark { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 35%, transparent); }
+
+      /* Pricing */
+      .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; align-items: start; }
+      .plan { background: var(--bg-raise); border: 1.5px solid var(--line); border-radius: 22px; padding: 34px; display: flex; flex-direction: column; }
+      .plan.featured { border-color: var(--accent); position: relative; }
+      .plan .badge { position: absolute; top: -13px; left: 30px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 800; padding: 4px 13px; border-radius: 999px; letter-spacing: .02em; }
+      .plan .pname { font-family: "Manrope", sans-serif; font-size: 12.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+      .plan .price { font-family: "Archivo", sans-serif; font-size: 44px; font-weight: 900; margin-top: 12px; line-height: 1; }
+      .plan .price small { font-size: 16px; font-weight: 700; color: var(--ink-3); font-family: "Manrope", sans-serif; }
+      .plan .price-note { font-size: 15px; font-weight: 700; color: var(--ink-2); margin-top: 10px; }
+      .plan .pdesc { color: var(--ink-2); margin-top: 12px; font-weight: 500; font-size: 16px; }
+      .plan .best-for { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--ink-2); background: var(--chip); border-radius: 10px; padding: 9px 13px; }
+      .plan .best-for b { color: var(--ink); }
+      .plan ul { list-style: none; margin: 24px 0 28px; padding: 0; display: grid; gap: 11px; }
+      .plan li { display: flex; gap: 10px; font-size: 15.5px; font-weight: 600; color: var(--ink-2); }
+      .plan li svg { flex: none; margin-top: 3px; stroke: var(--accent-text); }
+      .plan .btn { margin-top: auto; width: 100%; padding: 14px; }
+      .plan .pricing-link { display: block; text-align: center; margin-top: 12px; font-weight: 800; font-size: 14.5px; color: var(--accent-text); }
+      .gas-note { margin-top: 20px; background: var(--accent-soft); border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
+      .gas-note svg { flex: none; stroke: var(--accent-text); margin-top: 2px; }
+      .gas-note p { font-size: 15.5px; font-weight: 600; color: var(--ink-2); }
+      .gas-note p b { color: var(--ink); }
+
+      /* Compare */
+      .compare-hint { margin-top: 40px; font-size: 13.5px; font-weight: 700; color: var(--ink-3); }
+      .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: var(--radius); margin-top: 10px; }
+      .compare table { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--bg-raise); }
+      .compare th, .compare td { text-align: left; padding: 16px 22px; font-size: 15.5px; }
+      .compare thead th { font-family: "Archivo", sans-serif; font-size: 16px; border-bottom: 1px solid var(--line); }
+      .compare thead th:last-child { color: var(--accent-text); }
+      .compare tbody td { border-bottom: 1px solid var(--line); color: var(--ink-2); font-weight: 600; }
+      .compare tbody tr:last-child td { border-bottom: none; }
+      .compare tbody td:first-child { color: var(--ink); font-weight: 700; }
+      .compare tbody td:last-child { color: var(--ink); }
+
+      /* FAQ */
+      .faq-list { margin-top: 36px; border-top: 1px solid var(--line); max-width: 820px; }
+      .faq-item { border-bottom: 1px solid var(--line); }
+      .faq-item summary {
+        cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 18.5px; padding: 22px 4px; min-height: 44px;
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary .pm { font-family: "Archivo", sans-serif; color: var(--accent-text); font-size: 20px; flex: none; transition: transform .2s ease; }
+      .faq-item[open ] summary .pm { transform: rotate(45deg); }
+      .faq-item .ans { padding: 0 4px 24px; color: var(--ink-2); font-size: 16px; font-weight: 500; max-width: 68ch; }
+      .faq-cta { margin-top: 30px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+      .faq-cta p { font-family: "Archivo", sans-serif; font-size: 20px; font-weight: 800; }
+
+      /* Final CTA */
+      .final { margin: 72px 0 0; background: var(--accent); border-radius: 26px; padding: 56px 48px; text-align: center; color: #fff; }
+      .final h2 { max-width: 22ch; margin: 0 auto; }
+      .final p { margin: 16px auto 0; font-size: 18px; max-width: 52ch; color: rgba(255,255,255,.88); font-weight: 500; }
+      .final .btn { background: #fff; color: var(--accent-text); margin-top: 30px; padding: 15px 34px; font-size: 17px; }
+      .final .fine { margin-top: 18px; font-size: 13.5px; color: rgba(255,255,255,.82); font-weight: 600; }
+
+      footer { margin-top: 70px; border-top: 1px solid var(--line); padding: 34px 0 44px; }
+      .foot-in { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+      footer .cols { display: flex; gap: 54px; flex-wrap: wrap; }
+      footer h4 { font-family: "Archivo", sans-serif; font-size: 14px; margin: 0 0 12px; }
+      footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      footer ul a { text-decoration: none; color: var(--ink-2); font-size: 14.5px; font-weight: 600; }
+      footer ul a:hover { color: var(--ink); }
+      .foot-base { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-3); font-weight: 600; }
+
+      /* Sticky mobile CTA */
+      .sticky-cta {
+        display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+        background: var(--ink); color: var(--bg); border-radius: 16px; padding: 10px 10px 10px 18px;
+        align-items: center; justify-content: space-between; gap: 12px;
+        box-shadow: 0 14px 34px -10px rgba(0,0,0,.45);
+        transform: translateY(140%); transition: transform .25s ease;
+      }
+      .sticky-cta span { font-weight: 800; font-size: 14.5px; line-height: 1.3; }
+      .sticky-cta .btn { flex: none; }
+
+      @media (max-width: 920px) {
+        .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+        .hero-grid > * { min-width: 0; }
+        .steps { grid-template-columns: 1fr; }
+        .models-grid { grid-template-columns: 1fr 1fr; }
+        .tpl-grid { grid-template-columns: 1fr 1fr; }
+        nav.links { display: none; }
+        .menu-btn { display: grid; }
+        .nav-cta .btn { padding: 8px 16px; min-height: 40px; font-size: 14.5px; }
+      }
+      @media (max-width: 620px) {
+        body { padding-bottom: 84px; }
+        .hero { padding-top: 44px; }
+        .cats, .price-grid { grid-template-columns: 1fr; }
+        .models-grid { grid-template-columns: 1fr; }
+        .shelf-grid { grid-template-columns: 1fr; }
+        .tpl-grid { grid-template-columns: 1fr; }
+        .tpl-band { padding: 32px 24px; }
+        .final { padding: 42px 24px; }
+        .hero-stats { flex-wrap: wrap; gap: 18px; }
+        .hstat + .hstat { border-left: none; padding-left: 0; }
+        section.block { padding-top: 56px; }
+        .sticky-cta { display: flex; }
+        .sticky-cta.show { transform: translateY(0); }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top" aria-label="PromptEdit home">
+          <span class="mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M6 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L7.8 3.9C7 3.4 6 3.9 6 4.8Z"/></svg>
+          </span>
+          Prompt<em>Edit</em>
+        </a>
+        <nav class="links" aria-label="Primary">
+          <a href="#how">How it works</a>
+          <a href="#tools">AI tools</a>
+          <a href="#shelf">Models</a>
+          <a href="#templates">Templates</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn btn-accent btn-small" href="https://promptedit.com" target="_blank" rel="noopener">Join free</a>
+          <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#how">How it works</a>
+        <a href="#tools">AI tools</a>
+        <a href="#shelf">Models</a>
+        <a href="#templates">Templates</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-accent" href="https://promptedit.com" target="_blank" rel="noopener">Join free</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <div class="hero" id="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="hero-tag"><span class="dot"></span> The AI marketplace for creators</span>
+            <h1>Every AI model. <span class="hl">One shelf.</span> Pay only for what you use.</h1>
+            <p class="lede">PromptEdit is the grocery store for AI tools. Load credits once, pick any model off the shelf — Veo, Kling, ElevenLabs and 40+ more — and get back to editing. No subscriptions to juggle, no monthly fee.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-accent" href="https://promptedit.com" target="_blank" rel="noopener">Start creating — join free</a>
+              <a class="btn btn-ghost" href="#shelf">Browse the shelf</a>
+            </div>
+            <p class="hero-outcome">Free account. No card needed to browse the shelf.</p>
+            <div class="trust-chips">
+              <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free to join</span>
+              <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No monthly fee</span>
+              <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Works in Premiere Pro, DaVinci Resolve and Final Cut</span>
+            </div>
+            <a class="how-link" href="#how">See how it works <span aria-hidden="true">↓</span></a>
+            <div class="hero-stats">
+              <div class="hstat"><b>40+</b><span>AI models on one shelf</span></div>
+              <div class="hstat"><b>100,000+</b><span>Royalty-free templates</span></div>
+              <div class="hstat"><b>$0</b><span>Monthly fee, ever</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="shelf" aria-label="Interactive demo: pick models off the shelf">
+              <div class="shelf-head">
+                <span class="title">The shelf — tap to add</span>
+                <span class="balance">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" opacity=".35"/><path d="M12 7v10M15 9.2c-.6-1-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6"/></svg>
+                  One credit balance, all 40+ models
+                </span>
+              </div>
+              <div class="shelf-grid" id="shelfGrid"></div>
+              <div class="gen-preview" aria-hidden="true">
+                <div class="gp-label"><span>Generation preview</span><b>Timeline · 0:12</b></div>
+                <div class="tl-track"><i class="tl-clip hot" style="flex:3"></i><i class="tl-clip" style="flex:2"></i><i class="tl-clip mid" style="flex:4"></i><i class="tl-clip" style="flex:2"></i></div>
+                <div class="tl-audio"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:65%"></i><i style="height:95%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:80%"></i></div>
+              </div>
+              <div class="shelf-foot">
+                <span class="cart">Your toolkit: <b id="cartCount">0 picked</b></span>
+                <a class="btn btn-accent btn-small" id="shelfCta" href="#shelf">Browse the shelf</a>
+              </div>
+            </div>
+            <p class="shelf-hint">Tap models to build your toolkit. You pay per generation only when you use one.</p>
+          </div>
+        </div>
+
+        <div class="marquee-band" aria-hidden="true">
+          <div class="marquee" id="marquee"></div>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <section class="block" id="how">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">How it works</p>
+            <h2>Three actions. That is the whole system.</h2>
+            <p>Load credits, pick a model, pay per generation. Nothing else to learn, nothing else to pay for.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <h3>Load credits once</h3>
+              <p>Create your free account and add credits to a single balance. That one balance works across every model on the shelf.</p>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <h3>Pick any model</h3>
+              <p>Need a video model today and a voice model tomorrow? Switch freely between 40+ image, video and audio models — no new accounts, no new invoices.</p>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <h3>Pay per generation</h3>
+              <p>Credits are spent per generation, only when you generate. Use nothing in a slow month and you pay nothing.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="block" id="tools">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Inside PromptEdit</p>
+            <h2>Four categories. Forty-plus tools.</h2>
+            <p>Everything you need to create — image, video, audio, and the plugins that glue it all to your edit.</p>
+          </div>
+          <div class="cats">
+            <article class="cat" id="cat-image">
+              <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></div>
+              <h3>AI Image Tools</h3>
+              <p>Clone yourself, design scroll-stopping social posts, fix bad shots, and ship thumbnails that actually get clicked.</p>
+              <div class="preview" aria-hidden="true"><span class="pv-label">Preview — thumbnail</span><div class="pv-thumb"></div></div>
+              <div class="chips"><span class="chip">Thumbnails that read at small size</span><span class="chip">AI clones from one photo</span><span class="chip">Product shots on clean backgrounds</span><span class="chip">Posters with readable text</span></div>
+              <p class="models">On the shelf: <b>Nano Banana · Ideogram · Grok</b> and more</p>
+            </article>
+            <article class="cat" id="cat-video">
+              <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></div>
+              <h3>AI Video Tools</h3>
+              <p>Generate cinematic shots, swap faces and voices, and turn a prompt into a reel before your coffee gets cold.</p>
+              <div class="preview" aria-hidden="true"><span class="pv-label">Preview — timeline</span><div class="pv-clips"><i class="hot" style="flex:3"></i><i style="flex:2"></i><i class="mid" style="flex:4"></i><i style="flex:2"></i></div></div>
+              <div class="chips"><span class="chip">YouTube intros and B-roll</span><span class="chip">Vertical reels from one prompt</span><span class="chip">Presenter videos without a camera</span><span class="chip">Cinematic shots for ads</span></div>
+              <p class="models">On the shelf: <b>Veo · Kling · Runway · Seedance · HeyGen</b> and more</p>
+            </article>
+            <article class="cat" id="cat-audio">
+              <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
+              <h3>AI Audio Tools</h3>
+              <p>Voiceovers, voice clones, voice swaps, sound design, and original music — all from a prompt.</p>
+              <div class="preview" aria-hidden="true"><span class="pv-label">Preview — waveform</span><div class="pv-wave"><i style="height:35%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:60%"></i><i class="hot" style="height:100%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:70%"></i></div></div>
+              <div class="chips"><span class="chip">Voiceovers matched to your script</span><span class="chip">Voice clones from a short sample</span><span class="chip">Original tracks for your edit</span><span class="chip">Sound effects on demand</span></div>
+              <p class="models">On the shelf: <b>ElevenLabs · Suno</b> and more</p>
+            </article>
+            <article class="cat" id="cat-plugins">
+              <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M5 7h14v4a7 7 0 0 1-14 0V7Z"/><path d="M12 18v3"/></svg></div>
+              <h3>Editing Plugins</h3>
+              <p>AI lives inside your editing software, so generations drop straight onto your timeline — no exporting, downloading and re-importing.</p>
+              <div class="preview" aria-hidden="true"><span class="pv-label">Preview — colour swatches</span><div class="pv-swatches"><i style="background:#3d3d38"></i><i style="background:#6b6b62"></i><i style="background:#a8a79d"></i><i style="background:#e83a12"></i><i style="background:#131311"></i></div></div>
+              <div class="chips"><span class="chip">Generated clips straight on the timeline</span><span class="chip">Captions without leaving your editor</span><span class="chip">One-click colour looks</span><span class="chip">B-roll from the panel</span></div>
+              <p class="models">For: <b>Premiere Pro · DaVinci Resolve · Final Cut</b></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODEL SHELF -->
+      <section class="block" id="shelf">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">The model shelf</p>
+            <h2>10 models named here. 30+ more behind them.</h2>
+            <p>PromptEdit calls the same underlying models as the original sites — so output quality is identical to going direct, without the stack of separate subscriptions. Filter by what you're making:</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter models by category">
+            <button class="filter-btn active" data-filter="all">All models</button>
+            <button class="filter-btn" data-filter="video">Video</button>
+            <button class="filter-btn" data-filter="image">Image</button>
+            <button class="filter-btn" data-filter="audio">Audio</button>
+          </div>
+          <div class="models-grid" id="modelsGrid"></div>
+          <p class="shelf-more">…plus <b>30+ more models</b> on the full shelf, all drawing from the same credit balance.</p>
+        </div>
+      </section>
+
+      <!-- TEMPLATES -->
+      <section class="block" id="templates">
+        <div class="wrap">
+          <div class="tpl-band">
+            <p class="kicker">Content Creator Templates Library</p>
+            <h2><span class="hl">100,000+</span> royalty-free assets, ready to drop on the timeline.</h2>
+            <p class="sub">Professionally designed editing assets — the same kind of packs pros buy one at a time. Search the library, drop an asset on your timeline, keep cutting.</p>
+            <div class="tpl-grid">
+              <div class="tpl"><div class="tpl-preview tp-swatches" aria-hidden="true"><i style="background:#8a5a2b"></i><i style="background:#2e4a5a"></i><i style="background:#c9a86a"></i><i style="background:#402e22"></i></div><span class="tc">COLOR</span><h3>LUTs &amp; color grading</h3><p>Drop-in cinematic looks for Premiere Pro, DaVinci Resolve and Final Cut.</p></div>
+              <div class="tpl"><div class="tpl-preview tp-wave" aria-hidden="true"><i style="height:35%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:65%"></i></div><span class="tc">SOUND</span><h3>Sound effects</h3><p>Risers, whooshes, transitions and foley — searchable, royalty-free for every project you ship.</p></div>
+              <div class="tpl"><div class="tpl-preview tp-type" aria-hidden="true">Aa <small>KINETIC TYPE</small></div><span class="tc">TYPE</span><h3>Text animations</h3><p>Headlines, lower-thirds and kinetic type, pre-animated so you can stop keyframing.</p></div>
+              <div class="tpl"><div class="tpl-preview tp-motion" aria-hidden="true"></div><span class="tc">MOTION</span><h3>Overlays &amp; backgrounds</h3><p>Light leaks, film grain, glitch, VHS and animated backplates in every aspect ratio.</p></div>
+            </div>
+            <div class="tpl-foot">
+              <a class="btn btn-on-dark" href="https://promptedit.com/templates" target="_blank" rel="noopener">Browse the library</a>
+              <span class="note">The full library is a monthly plan benefit. Pay as you go covers AI credits only.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section class="block" id="pricing">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Simple pricing</p>
+            <h2>Pay for what you use. Nothing else.</h2>
+            <p>Two ways in: pure pay-per-use credits, or a monthly plan if you create every week. Start with credits — you can switch any time.</p>
+          </div>
+          <div class="price-grid">
+            <div>
+              <div class="plan featured">
+                <span class="badge">Start here</span>
+                <p class="pname">Pay as you go</p>
+                <p class="price">$0 <small>/ month, forever</small></p>
+                <p class="pdesc">Load credits once and spend them per generation, across every model on the shelf. No subscription, no recurring bill.</p>
+                <p class="best-for"><b>Best for:</b> occasional creators, and anyone trying a new model before committing to it.</p>
+                <ul>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All 40+ AI models — image, video &amp; audio</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One balance for every model — switch freely</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Use nothing, pay nothing — no monthly fee</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Commercial use on everything you generate</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Plugins for Premiere Pro, Resolve &amp; Final Cut</li>
+                </ul>
+                <a class="btn btn-accent" href="https://promptedit.com" target="_blank" rel="noopener">Join free and load credits</a>
+              </div>
+              <div class="gas-note">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M15 9h2a2 2 0 0 1 2 2v5a2.5 2.5 0 0 0 5 0V9.8a2 2 0 0 0-.6-1.4L20 5"/><path d="M3 21h14"/><path d="M8 8h4"/></svg>
+                <p><b>Think of credits like gas.</b> Drop them in, drive wherever you want — Veo on Monday, ElevenLabs on Friday. The tank only empties when you actually go somewhere.</p>
+              </div>
+            </div>
+            <div class="plan">
+              <p class="pname">Monthly plan</p>
+              <p class="price" style="font-size:30px; line-height:1.25;">Price on promptedit.com</p>
+              <p class="pdesc">For creators who ship every week: monthly credits for the models, plus the templates library.</p>
+              <p class="best-for"><b>Best for:</b> creators publishing every week who use the templates library as well as the models.</p>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Everything in Pay as you go</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Monthly credits for regular creating</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Full 100,000+ templates library included</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited downloads, new drops every month</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cancel any time — downloads already used stay yours</li>
+              </ul>
+              <a class="btn btn-accent" href="https://promptedit.com/pricing" target="_blank" rel="noopener">Get monthly credits and the full library</a>
+              <a class="pricing-link" href="https://promptedit.com/pricing" target="_blank" rel="noopener">See monthly pricing on promptedit.com</a>
+            </div>
+          </div>
+
+          <p class="compare-hint">Compare side by side — scroll sideways on small screens <span aria-hidden="true">→</span></p>
+          <div class="compare compare-scroll">
+            <table>
+              <thead><tr><th scope="col">What changes</th><th scope="col">Subscribing to every tool</th><th scope="col">PromptEdit</th></tr></thead>
+              <tbody>
+                <tr><td>Accounts &amp; invoices</td><td>One per model, each on its own renewal date</td><td>One account, one balance, one invoice trail</td></tr>
+                <tr><td>Slow months</td><td>You pay for tools you didn't open</td><td>You pay $0 — credits wait until you create</td></tr>
+                <tr><td>Trying a new model</td><td>New signup, new plan, new card on file</td><td>Already on the shelf — just pick it up</td></tr>
+                <tr><td>Your editor</td><td>Export, download, re-import, repeat</td><td>Plugins drop generations onto your timeline</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Questions, answered</p>
+            <h2>Before you join.</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What is PromptEdit?<span class="pm">+</span></summary>
+              <p class="ans">PromptEdit is a pay-as-you-go marketplace for every major AI tool — image, video, audio, and editing plugins. One balance, one interface, zero subscriptions required.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What do credits cost?<span class="pm">+</span></summary>
+              <p class="ans">You pay per generation, only when you use a model — there is no monthly fee on pay as you go. Credit packs and per-generation rates are listed on promptedit.com, so check there for the current price before you load a balance.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is there a quality difference vs. using a model on its own site?<span class="pm">+</span></summary>
+              <p class="ans">No. PromptEdit calls the same underlying models — Veo, Kling, ElevenLabs, Suno, HeyGen, Ideogram and the rest — so the output quality is identical to going direct. You just skip the separate subscriptions.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I use what I create commercially?<span class="pm">+</span></summary>
+              <p class="ans">Yes. Anything you generate is yours to use commercially — including ads, client work, YouTube monetisation, and social content.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the Content Creator Templates Library?<span class="pm">+</span></summary>
+              <p class="ans">A library of 100,000+ professionally designed, royalty-free editing assets: LUTs, sound effects, text animations, overlays, and animated backgrounds. Subscribers get unlimited downloads and unlimited usage across personal and commercial projects.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Will the templates work in my editing platform?<span class="pm">+</span></summary>
+              <p class="ans">Templates and plugins are built for the editors creators actually use — Premiere Pro, DaVinci Resolve, and Final Cut — so assets land directly in the software you already edit in.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens to my downloads if I cancel the monthly plan?<span class="pm">+</span></summary>
+              <p class="ans">Anything you already downloaded and used in a project is yours to keep. You just lose access to download new assets after cancellation — and pay-as-you-go credits remain available with no monthly fee.</p>
+            </details>
+          </div>
+          <div class="faq-cta">
+            <p>Still deciding?</p>
+            <a class="btn btn-ghost" href="#shelf">Browse the shelf</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <div class="wrap">
+        <div class="final">
+          <h2>Pay only for what you use.</h2>
+          <p>100,000+ creative assets. 40+ AI tools. One balance. Join free, load credits once, and pay only for what you actually create.</p>
+          <a class="btn" href="https://promptedit.com" target="_blank" rel="noopener">Start creating — join free</a>
+          <p class="fine">$0 monthly fee on pay as you go · Cancel the monthly plan any time · No hidden fees</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-in">
+          <div>
+            <a class="brand" href="#top">
+              <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M6 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L7.8 3.9C7 3.4 6 3.9 6 4.8Z"/></svg></span>
+              Prompt<em>Edit</em>
+            </a>
+            <p style="margin-top:12px; color:var(--ink-2); font-size:14.5px; font-weight:600; max-width:30ch;">The AI marketplace for creators. Every major model, one shelf, pay per use.</p>
+          </div>
+          <div class="cols">
+            <div>
+              <h4>Marketplace</h4>
+              <ul>
+                <li><a href="#cat-image">AI Image Tools</a></li>
+                <li><a href="#cat-video">AI Video Tools</a></li>
+                <li><a href="#cat-audio">AI Audio Tools</a></li>
+                <li><a href="#cat-plugins">Editing Plugins</a></li>
+                <li><a href="#shelf">All models</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Library</h4>
+              <ul>
+                <li><a href="#templates">Templates</a></li>
+                <li><a href="#templates">LUTs</a></li>
+                <li><a href="#templates">Sound effects</a></li>
+                <li><a href="#templates">Text animations</a></li>
+                <li><a href="https://promptedit.com/templates" target="_blank" rel="noopener">Templates on promptedit.com</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Company</h4>
+              <ul>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="https://promptedit.com/pricing" target="_blank" rel="noopener">Pricing on promptedit.com</a></li>
+                <li><a href="https://promptedit.com" target="_blank" rel="noopener">promptedit.com — live site</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="foot-base">
+          <span>© PromptEdit — the AI marketplace for creators.</span>
+          <span>40+ MODELS · 100,000+ TEMPLATES · $0/MO</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="sticky-cta" id="stickyCta">
+      <span>40+ models. Pay per use.</span>
+      <a class="btn btn-accent btn-small" href="https://promptedit.com" target="_blank" rel="noopener">Join free</a>
+    </div>
+
+    <script>
+      (function () {
+        var ICONS = {
+          eye: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+          motion: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>',
+          play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg>',
+          bolt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>',
+          avatar: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+          spark: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+          type: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>',
+          orbit: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/></svg>',
+          mic: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+          music: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+        };
+        var MODELS = [
+          { name: "Veo", cat: "video", icon: "eye", blurb: "Cinematic text-to-video generation for hero shots, B-roll and full scenes.", use: "Best for: film-quality video from a prompt" },
+          { name: "Kling", cat: "video", icon: "motion", blurb: "High-motion video generation with strong character and camera control.", use: "Best for: dynamic clips and product motion" },
+          { name: "Runway", cat: "video", icon: "play", blurb: "A creator favourite for video generation, VFX and in-browser editing workflows.", use: "Best for: VFX shots and fast iterations" },
+          { name: "Seedance", cat: "video", icon: "bolt", blurb: "Fast, fluid video generation tuned for short-form and social content.", use: "Best for: reels, TikToks and quick concepts" },
+          { name: "HeyGen", cat: "video", icon: "avatar", blurb: "Avatar and clone videos — spokesperson takes lip-synced from a script.", use: "Best for: presenter and clone videos" },
+          { name: "Nano Banana", cat: "image", icon: "spark", blurb: "Fast image generation and editing with natural-language control.", use: "Best for: quick visuals and image fixes" },
+          { name: "Ideogram", cat: "image", icon: "type", blurb: "Image generation that handles text inside images — posters, titles, thumbnails.", use: "Best for: graphics with real, readable text" },
+          { name: "Grok", cat: "image", icon: "orbit", blurb: "Image generation for bold social visuals and rapid concept art.", use: "Best for: social posts and concepts" },
+          { name: "ElevenLabs", cat: "audio", icon: "mic", blurb: "Studio-grade AI voiceovers and voice clones from a script or a short sample.", use: "Best for: narration and voice cloning" },
+          { name: "Suno", cat: "audio", icon: "music", blurb: "Original music generation — full tracks from a text prompt, ready for your edit.", use: "Best for: soundtracks and jingles" }
+        ];
+        var CAT_LABEL = { video: "AI Video", image: "AI Image", audio: "AI Audio" };
+
+        // Hero shelf (first 6 models, tap to pick)
+        var shelfGrid = document.getElementById("shelfGrid");
+        var cartCount = document.getElementById("cartCount");
+        var shelfCta = document.getElementById("shelfCta");
+        var picked = 0;
+        function updateShelfCta() {
+          cartCount.textContent = picked === 0 ? "0 picked" : picked + " picked";
+          if (picked > 0) {
+            shelfCta.textContent = "Use these " + picked + (picked === 1 ? " model" : " models");
+            shelfCta.setAttribute("href", "https://promptedit.com");
+            shelfCta.setAttribute("target", "_blank");
+            shelfCta.setAttribute("rel", "noopener");
+          } else {
+            shelfCta.textContent = "Browse the shelf";
+            shelfCta.setAttribute("href", "#shelf");
+            shelfCta.removeAttribute("target");
+            shelfCta.removeAttribute("rel");
+          }
+        }
+        MODELS.slice(0, 6).forEach(function (m) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "shelf-item";
+          b.setAttribute("aria-pressed", "false");
+          b.innerHTML = '<span class="tile" aria-hidden="true">' + ICONS[m.icon] + '</span>' +
+            '<span><span class="nm">' + m.name + '</span><span class="ct">' + CAT_LABEL[m.cat] + '</span></span>' +
+            '<span class="pick-state">+ Add</span>';
+          b.addEventListener("click", function () {
+            var on = b.classList.toggle("picked");
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+            b.querySelector(".pick-state").textContent = on ? "✓ Picked" : "+ Add";
+            picked += on ? 1 : -1;
+            updateShelfCta();
+          });
+          shelfGrid.appendChild(b);
+        });
+        updateShelfCta();
+
+        // Marquee of model names
+        var names = MODELS.map(function (m) { return m.name; }).concat(["+ 30 more models"]);
+        var seq = names.map(function (n) { return "<span>" + n + "</span>"; }).join("");
+        document.getElementById("marquee").innerHTML = seq + seq;
+
+        // Filterable model grid
+        var grid = document.getElementById("modelsGrid");
+        MODELS.forEach(function (m, i) {
+          var card = document.createElement("article");
+          card.className = "model-card";
+          card.setAttribute("data-cat", m.cat);
+          card.innerHTML = '<div class="model-top"><span class="tile' + (i % 3 === 1 ? " accent" : "") + '" aria-hidden="true">' + ICONS[m.icon] + '</span>' +
+            '<span><h3>' + m.name + '</h3><span class="tag">' + CAT_LABEL[m.cat] + '</span></span></div>' +
+            '<p>' + m.blurb + '</p><p class="use">' + m.use + '</p>';
+          grid.appendChild(card);
+        });
+        var filterBtns = document.querySelectorAll(".filter-btn");
+        function applyFilter(f) {
+          filterBtns.forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-filter") === f); });
+          grid.querySelectorAll(".model-card").forEach(function (card) {
+            card.classList.toggle("hide", f !== "all" && card.getAttribute("data-cat") !== f);
+          });
+        }
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () { applyFilter(btn.getAttribute("data-filter")); });
+        });
+        // Honour a filter passed in the URL hash query, e.g. #shelf?filter=video
+        if (location.hash.indexOf("filter=") > -1) {
+          var f = location.hash.split("filter=")[1];
+          if (["video", "image", "audio", "all"].indexOf(f) > -1) applyFilter(f);
+        }
+
+        // Mobile menu
+        var menuBtn = document.getElementById("menuBtn");
+        var mobileMenu = document.getElementById("mobileMenu");
+        menuBtn.addEventListener("click", function () {
+          var open = mobileMenu.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        mobileMenu.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            mobileMenu.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        // Sticky mobile CTA: appears once the hero has scrolled past
+        var stickyCta = document.getElementById("stickyCta");
+        var hero = document.getElementById("hero");
+        if ("IntersectionObserver" in window && hero) {
+          var io = new IntersectionObserver(function (entries) {
+            stickyCta.classList.toggle("show", !entries[0].isIntersecting);
+          }, { threshold: 0.12 });
+          io.observe(hero);
+        } else {
+          stickyCta.classList.add("show");
+        }
+      })();
+    </script>
+  </body>
+</html>
